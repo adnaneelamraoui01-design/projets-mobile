@@ -12,9 +12,8 @@ class Movie {
 
   });
   //factory constructor" : fabrique un Movie à partir d'un JSON.
-
   factory Movie.fromJson(Map<String,dynamic>json){
-    return Movie(id: json['id'], title: json['title'], posterPath: json['poster_path'] ?? "", overeview: json['overreview']?? "");
+    return Movie(id: json['id'], title: json['title'], posterPath: json['poster_path'] ?? "", overeview: json['overview'] ?? "");
     // ?? parce que certain fiulm ne possede d afuihce ou de requme
   }
 }

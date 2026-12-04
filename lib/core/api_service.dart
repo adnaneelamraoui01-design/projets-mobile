@@ -5,11 +5,12 @@ import 'constants.dart';
 
 class ApiService {
   //future : le résultat n'arrive pas tout de suite (il faut attendre la réponse du serveur). "async" permet d'utiliser "await".
-  Future<List<Movie>> getPopularMovies() async {
+  // AJOUT : {int page = 1} = paramètre nommé optionnel, valeur par défaut 1
+  Future<List<Movie>> getPopularMovies({int page = 1}) async {
     final response = await http.get(
       Uri.parse(
         "${Constants.baseUrl}/movie/popular"
-            "?api_key=${Constants.apiKey}&language=fr-FR",
+            "?api_key=${Constants.apiKey}&language=fr-FR&page=$page", // AJOUT : &page=$page
       ),
     );
     //code 200 commande bien recu
